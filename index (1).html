@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief Presence Officer</title>
+<meta name="description" content="Chief Presence Officer. Founder of Towardy.com and notable.social. Based in Dubai. Claim the title for yourself or your company.">
+<meta property="og:title" content="Chief Presence Officer">
+<meta property="og:description" content="Presence is my domain. Make presence your domain: claim Chief Presence Officer for yourself or your company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#141210; --raised:#1c1916; --ink:#f3ede4; --soft:#cfc6ba; --dim:#a39a8e; --faint:#7d756b; --line:#2e2a25; --glow:#e8b86a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--bg); color:var(--ink); }
+  body { font-family:Inter,system-ui,sans-serif; line-height:1.6; padding:0 24px 96px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  .serif { font-family:Fraunces,Georgia,serif; }
+  a { color:var(--glow); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
+  .pulse { width:12px; height:12px; border-radius:50%; background:var(--glow); box-shadow:0 0 0 0 rgba(232,184,106,.6); animation:p 2.4s infinite; }
+  @keyframes p { 70% { box-shadow:0 0 0 16px rgba(232,184,106,0); } 100% { box-shadow:0 0 0 0 rgba(232,184,106,0); } }
+  @media (prefers-reduced-motion:reduce) { .pulse { animation:none; } }
+
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:28px 0; border-bottom:1px solid var(--line); }
+  header .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font-size:15px; font-weight:500; }
+  header .brand .pulse { width:10px; height:10px; }
+  nav { display:flex; gap:24px; font-size:15px; }
+  nav a { color:var(--dim); text-decoration:none; } nav a:hover { color:var(--ink); }
+
+  .me { max-width:620px; padding:88px 0 72px; }
+  .me .name { color:var(--dim); font-size:15px; letter-spacing:.04em; margin:36px 0 10px; }
+  .me h1 { font-weight:600; font-size:clamp(40px,8vw,64px); line-height:1.05; letter-spacing:-.01em; }
+  .me .lead { font-size:clamp(20px,3.4vw,24px); margin:22px 0 48px; }
+  .me section { border-top:1px solid var(--line); padding:28px 0; }
+  .me h2 { font-size:15px; font-weight:500; margin-bottom:8px; }
+  .me h2 a { color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
+  .me h2 a:hover { border-color:var(--glow); }
+  .me p { color:var(--dim); font-size:16px; }
+  .me .links { border-top:1px solid var(--line); padding-top:28px; display:flex; flex-wrap:wrap; gap:22px; font-size:15px; }
+  .me .links a { color:var(--ink); text-decoration:none; } .me .links a:hover { color:var(--glow); }
+  .me .links span { color:var(--dim); margin-left:auto; }
+
+  .band { border-top:1px solid var(--line); padding:72px 0; }
+  .claim { display:flex; flex-wrap:wrap; gap:56px; align-items:flex-start; }
+  .claim > div { flex:1 1 420px; min-width:0; }
+  .kicker { font-size:15px; color:var(--dim); margin-bottom:18px; }
+  .claim h2 { font-weight:600; font-size:clamp(40px,6vw,68px); line-height:1.02; letter-spacing:-.01em; }
+  .claim .intro { margin:24px 0 36px; font-size:19px; line-height:1.55; color:var(--soft); max-width:30em; }
+  .seg { display:inline-flex; padding:4px; gap:4px; border:1px solid var(--line); border-radius:999px; margin-bottom:20px; }
+  .seg button { height:44px; padding:0 20px; border:0; border-radius:999px; background:transparent; color:var(--dim); font:500 15px Inter,system-ui,sans-serif; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); font-weight:600; }
+  label { display:block; font-size:14px; color:var(--dim); margin-bottom:8px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; }
+  .row input { flex:1 1 260px; min-width:0; height:56px; padding:0 18px; background:var(--raised); border:1px solid #3a352f; border-radius:12px; color:var(--ink); font:500 17px Inter,system-ui,sans-serif; }
+  .row input::placeholder { color:var(--faint); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:56px; padding:0 24px; border-radius:12px; background:var(--glow); color:var(--bg); text-decoration:none; font:600 16px Inter,system-ui,sans-serif; }
+  .btn:hover { background:#f3d29a; }
+  .note { margin-top:14px; font-size:14px; color:var(--dim); line-height:1.5; max-width:34em; }
+  .note b { color:var(--ink); font-weight:500; }
+
+  .card { background:var(--raised); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .card .bar { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); font-size:13px; color:var(--dim); }
+  .card .bar i { width:8px; height:8px; border-radius:50%; background:#3a352f; }
+  .card .bar span { margin-left:8px; overflow-wrap:anywhere; }
+  .card .body { padding:48px 40px 44px; }
+  .card .who { margin:32px 0 8px; font-size:15px; color:var(--dim); letter-spacing:.02em; overflow-wrap:anywhere; }
+  .card .title { font-weight:600; font-size:40px; line-height:1.05; }
+  .card .line { margin-top:16px; font-size:20px; color:var(--soft); }
+  .card .foot { margin-top:36px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--dim); }
+  .hint { margin:14px 4px 0; font-size:13px; color:var(--faint); }
+
+  .band h2.sec { font-weight:600; font-size:40px; margin-bottom:40px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:40px; }
+  .steps .tag { font-size:13px; color:var(--glow); font-weight:600; margin-bottom:12px; }
+  .steps h3 { font-size:21px; font-weight:600; margin-bottom:10px; line-height:1.3; }
+  .steps p { font-size:16px; color:var(--dim); }
+  .sig { margin-top:16px; background:var(--raised); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  .sig .n { color:var(--ink); font-weight:500; } .sig .t { color:var(--soft); } .sig .u { color:var(--glow); }
+
+  .reg-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:16px; margin-bottom:28px; }
+  .reg-head h2 { font-weight:600; font-size:40px; }
+  .reg-head p { font-size:15px; color:var(--dim); }
+  .reg { border-top:1px solid var(--line); }
+  .reg div { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 0; border-bottom:1px solid var(--line); }
+  .reg .nm { font-size:18px; font-weight:500; overflow-wrap:anywhere; }
+  .reg .co { font-size:15px; color:var(--dim); }
+  .reg .preview .nm { color:var(--glow); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="brand" href="#top"><span class="pulse" aria-hidden="true"></span>chiefpresenceofficer.com</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#register">The register</a>
+    <a href="#claim" style="color:var(--ink);font-weight:500">Claim yours</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="me">
+  <div class="pulse" aria-hidden="true"></div>
+  <p class="name">Norman F. Daskan</p>
+  <h1 class="serif">Chief Presence Officer</h1>
+  <p class="lead serif">Presence is my domain. I am everywhere presence demands.</p>
+
+  <section>
+    <h2>Founder of <a href="https://towardy.com">Towardy.com</a></h2>
+    <p>The home for the steps your AI hands back. AI writes the plan, then stops at what it can't click: accounts, keys, DNS, forms, deadlines. Towardy gets them done and leaves you only what's yours: pay, sign in, approve.</p>
+  </section>
+
+  <section>
+    <h2>Founder of <a href="https://notable.social">notable.social</a></h2>
+    <p>Every place you go becomes a group chat.</p>
+  </section>
+
+  <div class="links">
+    <a href="https://www.linkedin.com/in/chiefpresenceofficer">LinkedIn</a>
+    <a href="https://www.instagram.com/chiefpresenceofficer/">Instagram</a>
+    <span>Based in Dubai</span>
+  </div>
+</div>
+
+<section id="claim" class="band">
+  <div class="claim">
+    <div>
+      <p class="kicker">A title for the people who show up</p>
+      <h2 class="serif">Make presence your domain.</h2>
+      <p class="intro">Claim Chief Presence Officer for yourself or for the company you show up for. You get your own page on this domain, a line for your profiles, and a place on the register.</p>
+
+      <div class="seg" role="group" aria-label="Who is it for">
+        <button type="button" id="forMe" aria-pressed="true">For me</button>
+        <button type="button" id="forCo" aria-pressed="false">For my company</button>
+      </div>
+
+      <label for="cpoName" id="cpoLabel">Your name</label>
+      <div class="row">
+        <input id="cpoName" autocomplete="name" placeholder="e.g. Norman F. Daskan">
+        <a class="btn" id="claimBtn" href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">Request the title</a>
+      </div>
+      <p class="note">Your page: <b>chiefpresenceofficer.com/<span class="slug">yourname</span></b></p>
+      <p class="note">Requests go to Norman on LinkedIn. Each one is reviewed by hand before a page goes up.</p>
+      <p class="note" id="coNote" hidden>Company pages are confirmed with an email at the company's domain, so nobody claims a company they don't speak for.</p>
+    </div>
+
+    <div>
+      <div class="card" aria-live="polite">
+        <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><span>chiefpresenceofficer.com/<span class="slug">yourname</span></span></div>
+        <div class="body">
+          <div class="pulse" aria-hidden="true"></div>
+          <p class="who disp">Your Name</p>
+          <p class="title serif">Chief Presence Officer</p>
+          <p class="line serif" id="cardLine">Presence is my domain.</p>
+          <div class="foot"><span id="badge">Personal page</span><span>Preview</span></div>
+        </div>
+      </div>
+      <p class="hint">Live preview. Type a name to see your page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band">
+  <h2 class="sec serif">How it works</h2>
+  <div class="steps">
+    <div>
+      <p class="tag">Claim</p>
+      <h3>Pick you or your company</h3>
+      <p>Type the name and send the request. Your page goes up at chiefpresenceofficer.com/yourname. Companies confirm with a work email first.</p>
+    </div>
+    <div>
+      <p class="tag">Wear it</p>
+      <h3>Put it where people see you</h3>
+      <p>Copy one line into your LinkedIn headline, your Instagram bio or your email signature.</p>
+      <div class="sig"><span class="n" id="sigName">Your Name</span><br><span class="t">Chief Presence Officer<span id="sigCo"></span></span><br><span class="u">chiefpresenceofficer.com/<span class="slug">yourname</span></span></div>
+    </div>
+    <div>
+      <p class="tag">Join</p>
+      <h3>Take your place on the register</h3>
+      <p>Every Chief Presence Officer is listed here, by person and by company, so the title means something when people look it up.</p>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="band">
+  <div class="reg-head">
+    <h2 class="serif">The register</h2>
+    <p>Started by Norman F. Daskan in Dubai</p>
+  </div>
+  <div class="reg">
+    <div><span class="nm">Norman F. Daskan</span><span class="co">Towardy, notable.social</span></div>
+    <div class="preview"><span class="nm disp">Your Name</span><span class="co" id="regLine">Preview of your place</span></div>
+  </div>
+  <p style="margin-top:40px"><a class="btn" href="#claim" style="height:52px">Claim your place</a></p>
+</section>
+</main>
+
+</div>
+<script>
+(function () {
+  var mode = 'person';
+  var input = document.getElementById('cpoName');
+  var forMe = document.getElementById('forMe');
+  var forCo = document.getElementById('forCo');
+  function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'yourname'; }
+  function setAll(sel, text) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = text; }); }
+  function render() {
+    var co = mode === 'company';
+    var raw = input.value.trim();
+    var name = raw || (co ? 'Your Company' : 'Your Name');
+    setAll('.slug', slugify(name));
+    setAll('.disp', name);
+    document.getElementById('cpoLabel').textContent = co ? 'Company name' : 'Your name';
+    input.placeholder = co ? 'e.g. Towardy' : 'e.g. Norman F. Daskan';
+    input.setAttribute('autocomplete', co ? 'organization' : 'name');
+    document.getElementById('cardLine').textContent = co ? 'Presence is our domain.' : 'Presence is my domain.';
+    document.getElementById('badge').textContent = co ? 'Company page' : 'Personal page';
+    document.getElementById('sigName').textContent = co ? 'Your name' : name;
+    document.getElementById('sigCo').textContent = co ? ', ' + name : '';
+    document.getElementById('regLine').textContent = co ? 'Preview: company, after email check' : 'Preview of your place';
+    document.getElementById('coNote').hidden = !co;
+    forMe.setAttribute('aria-pressed', String(!co));
+    forCo.setAttribute('aria-pressed', String(co));
+  }
+  forMe.addEventListener('click', function () { mode = 'person'; render(); });
+  forCo.addEventListener('click', function () { mode = 'company'; render(); });
+  input.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
