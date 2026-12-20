@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Norman F. Daskan, Chief Presence Officer | Presence is the new profile</title>
-<meta name="description" content="Norman F. Daskan, Chief Presence Officer in Dubai. Building a connected future: real-world interaction, IRL social connections, nearby events, and AI that finishes the work. Presence is the new profile.">
-<meta name="keywords" content="Chief Presence Officer, presence is the new profile, IRL, in real life, real-world interaction, social connections, meet people nearby, nearby events, local events, third places, community, belonging, connected future, AI agents, Norman F. Daskan, Dubai">
+<title>Norman F. Daskan, Chief Presence Officer | Founder of Towardy</title>
+<meta name="description" content="Norman F. Daskan, Chief Presence Officer in Dubai and founder of Towardy, the home for the steps your AI hands back. Presence is the new profile: real-world interaction, IRL connections and nearby events.">
+<meta name="keywords" content="Chief Presence Officer, Towardy, steps your AI hands back, presence is the new profile, IRL, in real life, real-world interaction, social connections, meet people nearby, nearby events, local events, third places, community, belonging, connected future, AI agents, Norman F. Daskan, Dubai">
 <meta name="author" content="Norman F. Daskan">
 <meta name="claude:search" content="A one-screen personal website with top tabs, for a founder titled Chief Presence Officer, with night and daylight themes. Tabs for presence, focus on IRL connection and nearby events, quotes, record and contact. Like a founder portfolio or personal homepage.">
 <link rel="canonical" href="https://chiefpresenceofficer.com/">
@@ -90,14 +90,13 @@
 <header>
   <div class="hrow">
     <a class="brand" href="#presence" data-tab="presence" aria-label="Chief Presence Officer, home">
-      <svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="14" fill="#e8b86a"/><line class="dash" x1="28" y1="70" x2="72" y2="70" stroke-width="7" stroke-linecap="round"/></svg>
-      chiefpresenceofficer.com
+      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="14" fill="#e8b86a"/><line class="dash" x1="28" y1="70" x2="72" y2="70" stroke-width="7" stroke-linecap="round"/></svg>
     </a>
     <button class="toggle" id="themeBtn" type="button" aria-label="Switch to daylight"><i aria-hidden="true"></i><span id="themeLabel">Daylight</span></button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" id="t-presence" aria-controls="presence" aria-selected="true">Presence</button>
-    <button role="tab" id="t-focus" aria-controls="focus" aria-selected="false" tabindex="-1">Focus</button>
+    <button role="tab" id="t-presence" aria-controls="presence" aria-selected="true">Home</button>
+    <button role="tab" id="t-focus" aria-controls="focus" aria-selected="false" tabindex="-1">Towardy</button>
     <button role="tab" id="t-words" aria-controls="words" aria-selected="false" tabindex="-1">Words</button>
     <button role="tab" id="t-record" aria-controls="record" aria-selected="false" tabindex="-1">Record</button>
     <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
@@ -107,73 +106,65 @@
 <main class="stage">
 
 <style>
-  .home { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:44px; align-items:center; }
-  .who { display:flex; align-items:center; gap:12px; color:var(--dim); font-size:15px; margin-bottom:18px; }
-  .mark .dash { stroke:var(--ink); }
-  .mark .dot { animation:land .6s cubic-bezier(.23,1,.32,1) both .25s; }
+  .home { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:center; }
+  .who { color:var(--dim); font-size:15px; letter-spacing:.01em; }
+  .home h1 { margin-top:12px; font-weight:600; font-size:clamp(48px,7.6vw,100px); line-height:.96; letter-spacing:-.03em; }
+  .home .tag { margin-top:16px; font-family:Fraunces,Georgia,serif; font-weight:600; font-size:clamp(22px,2.6vw,30px); color:var(--amber-text); }
+  .mark .dot { animation:land .6s cubic-bezier(.23,1,.32,1) both .3s; }
   @keyframes land { from { transform:translateY(-18px); opacity:0; } to { transform:none; opacity:1; } }
-  .home h1 { font-weight:600; font-size:clamp(44px,8vw,104px); line-height:.96; letter-spacing:-.03em; }
-  .home .tag { margin-top:18px; font-family:Fraunces,Georgia,serif; font-weight:600; font-size:clamp(22px,2.6vw,30px); color:var(--amber-text); }
-  .home .def { margin-top:14px; font-size:clamp(17px,1.8vw,20px); line-height:1.5; color:var(--soft); max-width:30em; }
-  .home .acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
-  .statement { background:var(--amber); color:var(--on-amber); border-radius:28px; padding:34px; box-shadow:0 24px 60px -30px rgba(0,0,0,.45); }
-  .statement .k { font-size:15px; font-weight:600; font-variant:all-small-caps; letter-spacing:.06em; }
-  .statement h2 { margin-top:14px; font-weight:600; font-size:clamp(30px,3.4vw,44px); line-height:1.04; letter-spacing:-.02em; }
-  .statement p { margin-top:16px; font-size:17px; color:var(--amber-soft); }
-  .statement p b { color:var(--on-amber); }
+  .statement { background:var(--amber); color:var(--on-amber); border-radius:28px; padding:34px; box-shadow:0 30px 70px -34px rgba(0,0,0,.5); }
+  .statement .k { display:flex; align-items:center; gap:8px; font-size:17px; font-weight:600; }
+  .statement h2 { margin-top:18px; font-weight:600; font-size:clamp(32px,3.6vw,48px); line-height:1.03; letter-spacing:-.02em; }
+  .sub { margin-top:14px; font-size:17px; line-height:1.4; }
+  .live { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .live span { font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; background:rgba(26,23,20,.1); }
+  .live span:first-child { background:#1a1714; color:#e8b86a; }
+  .acts { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:26px; }
+  .btn.dark { background:#1a1714; color:#f3ede4; }
+  .quiet { background:none; border:0; font:600 15px Inter,system-ui,sans-serif; color:var(--on-amber); text-decoration:underline; text-underline-offset:4px; cursor:pointer; height:44px; }
   @media (max-width:860px) {
-    .home { grid-template-columns:minmax(0,1fr); gap:20px; } .who { margin-bottom:12px; } .home .tag { margin-top:12px; } .home .def { font-size:16px; margin-top:10px; } .home .acts { margin-top:18px; }
-    .statement { padding:24px; border-radius:22px; }
-    .statement p { font-size:15px; margin-top:10px; }
+    .home { grid-template-columns:minmax(0,1fr); gap:26px; }
+    .statement { padding:24px; border-radius:24px; }
+    .acts { margin-top:20px; }
   }
 </style>
 <section class="panel on" id="presence" role="tabpanel" aria-labelledby="t-presence">
   <div class="home">
     <div>
-      <p class="who">
-        <svg class="mark" width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><circle class="dot" cx="50" cy="40" r="14" fill="#e8b86a"/><line class="dash" x1="28" y1="70" x2="72" y2="70" stroke-width="7" stroke-linecap="round"/></svg>
-        Norman F. Daskan, Dubai
-      </p>
-      <h1 class="serif">Chief Presence Officer.</h1>
-      <p class="tag">Presence is the new profile.</p>
-      <p class="def">Who you meet, where you show up and what you finish say more than any feed. I build for real-world interaction and the connections that start nearby.</p>
-      <div class="acts">
-        <button class="btn fill" type="button" data-tab="focus">See my focus</button>
-        <button class="btn line" type="button" data-tab="contact">Get in touch</button>
-      </div>
+      <p class="who">Chief Presence Officer, Dubai</p>
+      <h1 class="serif">Norman F. Daskan.</h1>
+      <p class="tag">Founder, Towardy.</p>
     </div>
     <div class="statement">
-      <p class="k">The gap</p>
-      <h2 class="serif">Being in the room isn't the same as being present.</h2>
-      <p><b>I close that gap.</b> Between people who share a place but never say hello, and between a plan and the person who has to finish it.</p>
+      <p class="k">Towardy</p>
+      <h2 class="serif">Every step to get you there.</h2>
+      <p class="sub">The home for the steps your AI hands back.</p>
+      <div class="acts">
+        <a class="btn dark" href="https://towardy.com" target="_blank" rel="noopener">Try Towardy</a>
+        <button class="quiet" type="button" data-tab="focus">How it works</button>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .fgrid { margin-top:22px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .tile { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; display:flex; flex-direction:column; gap:8px; }
-  .tile i { width:12px; height:12px; border-radius:50%; background:var(--amber); }
-  .tile h3 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:21px; line-height:1.12; margin-top:4px; }
-  .tile p { color:var(--dim); font-size:14px; line-height:1.45; }
-  .ai { margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:16px; background:var(--amber); color:var(--on-amber); border-radius:20px; padding:18px 22px; text-decoration:none; }
-  .ai b { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:20px; line-height:1.2; }
-  .ai span { font-size:14px; color:var(--amber-soft); }
-  .ai em { font-style:normal; font-weight:600; font-size:14px; white-space:nowrap; }
-  @media (max-width:960px) { .fgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:860px) { .fgrid { margin-top:14px; gap:10px; } .tile { padding:14px; gap:4px; border-radius:16px; } .tile h3 { font-size:16px; } .tile p { font-size:12.5px; line-height:1.4; } .ai { padding:14px 16px; flex-direction:column; align-items:flex-start; gap:6px; } .ai b { font-size:17px; } .ai span { display:none; } }
+  .steps3 { margin-top:26px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .steps3 div { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px; }
+  .steps3 b { display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--amber); color:var(--on-amber); font-size:15px; }
+  .steps3 h3 { margin-top:16px; font-family:Fraunces,Georgia,serif; font-weight:600; font-size:24px; line-height:1.12; }
+  .steps3 p { margin-top:6px; color:var(--dim); font-size:15px; }
+  .acts2 { margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+  .acts2 .note { color:var(--dim); font-size:14px; }
+  @media (max-width:860px) { .steps3 { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:18px; } .steps3 div { padding:16px 18px; display:grid; grid-template-columns:34px minmax(0,1fr); column-gap:14px; } .steps3 b { grid-row:span 2; } .steps3 h3 { margin-top:0; font-size:19px; } .steps3 p { margin-top:2px; font-size:14px; } }
 </style>
 <section class="panel" id="focus" role="tabpanel" aria-labelledby="t-focus">
-  <p class="label">Focus</p>
-  <h2 class="ptitle serif">Building a connected future.</h2>
-  <p class="psub">Screens made us reachable everywhere and present nowhere. My focus is the opposite: getting people off the feed and into the room, with each other.</p>
-  <div class="fgrid">
-    <div class="tile"><i aria-hidden="true"></i><h3>IRL first.</h3><p>Real-world interaction is the point, not a feature. Technology should get you there, then step aside.</p></div>
-    <div class="tile"><i aria-hidden="true"></i><h3>Connections that start nearby.</h3><p>The people you see every day are the easiest to meet. They just need a sign you're open to it.</p></div>
-    <div class="tile"><i aria-hidden="true"></i><h3>Nearby events, not endless feeds.</h3><p>What's happening around you tonight beats what's trending somewhere else.</p></div>
-    <div class="tile"><i aria-hidden="true"></i><h3>Presence is the new profile.</h3><p>Where you show up and who you've actually met tell your story better than followers.</p></div>
+  <h2 class="ptitle serif">The home for the steps your AI hands back.</h2>
+  <div class="steps3">
+    <div><b>1</b><h3>Your AI writes the plan</h3><p>Then stops at what it can't click.</p></div>
+    <div><b>2</b><h3>Towardy gets them done</h3><p>Accounts, keys, DNS, forms.</p></div>
+    <div><b>3</b><h3>You do only what's yours</h3><p>Pay, sign in, approve.</p></div>
   </div>
-  <a class="ai" href="https://towardy.com" target="_blank" rel="noopener"><div><b>And AI that finishes the work, so there's time to show up.</b><br><span>It does the steps and leaves you only what's yours.</span></div><em>See what I'm building</em></a>
+  <div class="acts2"><a class="btn fill" href="https://towardy.com" target="_blank" rel="noopener">Try Towardy</a></div>
 </section>
 
 <style>
@@ -213,31 +204,31 @@
   .rows > div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:14px; padding:13px 0; border-bottom:1px solid var(--line); }
   .rows .yr { color:var(--amber-text); font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; padding-top:2px; }
   .rows h3 { font-size:17px; font-weight:600; }
-  .rows p { color:var(--dim); font-size:14px; margin-top:1px; }
+  .rows p { display:none; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; margin-top:12px; }
   .chips span { padding:9px 13px; border-radius:12px; background:var(--card); border:1px solid var(--line); font-size:14px; }
   @media (max-width:860px) { .rec { grid-template-columns:minmax(0,1fr); gap:18px; margin-top:14px; } .rows > div { grid-template-columns:92px minmax(0,1fr); padding:10px 0; } .rows p { display:none; } .chips span { padding:7px 11px; font-size:13px; } }
 </style>
 <section class="panel" id="record" role="tabpanel" aria-labelledby="t-record">
   <p class="label">The record</p>
-  <h2 class="ptitle serif">Building from zero to one since 2017.</h2>
+  <h2 class="ptitle serif">Zero to one, since 2017.</h2>
   <div class="rec">
     <div class="rows">
-      <div><span class="yr">Now</span><div><h3>AI that finishes the work</h3><p>Founder. Live today.</p></div></div>
-      <div><span class="yr">Since 2024</span><div><h3>IRL connection in everyday places</h3><p>Founder. Where the title Chief Presence Officer began.</p></div></div>
+      <div><span class="yr">Now</span><div><h3>Towardy, founder</h3><p>Founder. Live today.</p></div></div>
+      <div><span class="yr">Since 2024</span><div><h3>Social presence in everyday places</h3><p>Founder. Where the title Chief Presence Officer began.</p></div></div>
       <div><span class="yr">2023</span><div><h3>Purposeful introductions</h3><p>Founder. Conversations over contact collecting.</p></div></div>
       <div><span class="yr">2017 to 2020</span><div><h3>Local commerce</h3><p>Founder. Neighbourhood shops in online sales.</p></div></div>
       <div><span class="yr">Operations</span><div><h3>Global customer service</h3><p>Luxury service at scale, from reacting to anticipating.</p></div></div>
     </div>
     <div>
       <p class="label">What I bring</p>
-      <div class="chips"><span>Zero to one</span><span>Community and events</span><span>IRL social products</span><span>AI-native product</span><span>Service design at scale</span><span>Partnerships</span><span>Naming and positioning</span></div>
+      <div class="chips"><span>Zero to one</span><span>AI-native product</span><span>Service design at scale</span><span>Community and partnerships</span><span>Naming and positioning</span></div>
     </div>
   </div>
 </section>
 
 <style>
-  .ct { margin-top:22px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; }
+  .ct { margin-top:22px; display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:16px; align-items:start; }
   .reach { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:8px 24px; display:flex; flex-direction:column; }
   .reach a { display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid var(--line); text-decoration:none; font-size:17px; font-weight:500; }
   .reach a:last-child { border-bottom:0; }
@@ -254,25 +245,18 @@
 </style>
 <section class="panel" id="contact" role="tabpanel" aria-labelledby="t-contact">
   <p class="label">Your move</p>
-  <h2 class="ptitle serif">Let's be present.</h2>
+  <h2 class="ptitle serif">Let's talk.</h2>
   <div class="ct">
     <div class="reach">
       <a href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">LinkedIn <span>/in/chiefpresenceofficer</span></a>
       <a href="https://www.instagram.com/chiefpresenceofficer/" target="_blank" rel="noopener">Instagram <span>@chiefpresenceofficer</span></a>
-      <a href="https://towardy.com" target="_blank" rel="noopener">See what I'm building <span>Live</span></a>
+      <a href="https://towardy.com" target="_blank" rel="noopener">Towardy <span>towardy.com</span></a>
     </div>
-    <form class="claim" onsubmit="return false" aria-label="Request the title">
-      <p class="label">Claim the title</p>
-      <h3>Make presence your domain.</h3>
-      <p>Show up for your people or your company? Request your own page on this domain.</p>
-      <div class="row">
-        <input id="cpoName" autocomplete="name" placeholder="Your name or company" aria-label="Your name or company">
-        <a class="btn fill" href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">Request</a>
-      </div>
-      <p class="slug">Your page: <b>chiefpresenceofficer.com/<span id="slug">yourname</span></b></p>
-    </form>
+    <div class="reach">
+      <a href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">Claim the title <span>Request on LinkedIn</span></a>
+    </div>
   </div>
-  <p class="foot">Norman F. Daskan, Chief Presence Officer. Dubai.</p>
+  
 </section>
 
 </main>
@@ -314,8 +298,6 @@
     upd();
   });
 
-  const input = document.getElementById('cpoName'), slug = document.getElementById('slug');
-  input.addEventListener('input', () => { slug.textContent = input.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'yourname'; });
 
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
