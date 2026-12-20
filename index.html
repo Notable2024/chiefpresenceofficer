@@ -329,6 +329,20 @@
   .pacts .btn { height:44px; }
   .pacts .btn.ghost { background:none; border:1px solid rgba(243,237,228,.3); color:#f3ede4; }
   .pnote { color:var(--dim); font-size:12.5px; margin-top:10px; }
+  .jmgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
+  .jmbox { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; display:grid; gap:14px; }
+  .jmlab { display:grid; gap:6px; font-size:13.5px; color:var(--dim); font-weight:500; max-width:260px; }
+  .jmlab input { height:46px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--card-2); color:var(--ink); font:500 16px Inter,system-ui,sans-serif; }
+  .jmout { background:#121110; color:#f3ede4; border-radius:18px; padding:20px; display:grid; gap:8px; }
+  .jmcode { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:clamp(44px,5vw,64px); line-height:1; letter-spacing:.02em; color:#e8b86a; font-variant-numeric:tabular-nums; }
+  .jmsay { font-size:15px; }
+  .jmfacts { list-style:none; margin:4px 0 0; padding:0; display:grid; gap:4px; color:#cfc6b9; font-size:14px; }
+  .jmfacts b { color:#f3ede4; font-weight:600; }
+  .ygrid { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:5px; }
+  .ygrid span { display:grid; place-items:center; height:30px; border-radius:8px; font-size:11.5px; font-weight:600; color:var(--dim); background:var(--card); border:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  .ygrid span.past { background:var(--card-2); color:var(--soft); }
+  .ygrid span.now { background:#e8b86a; border-color:#e8b86a; color:#1a1714; }
+  @media (max-width:860px) { .jmgrid { grid-template-columns:minmax(0,1fr); } .ygrid { gap:4px; } .ygrid span { height:24px; font-size:10.5px; border-radius:6px; } .jmbox { padding:18px; } }
   .jgrid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:24px; align-items:center; }
   .ring { width:100%; max-width:440px; margin:0 auto; display:block; }
   .ring .node { cursor:pointer; }
@@ -368,6 +382,7 @@
     </div>
     <div class="seg" role="group" aria-label="View">
       <button type="button" aria-pressed="true" data-view="code">Try it</button>
+      <button type="button" aria-pressed="false" data-view="metric">Journey Metric</button>
       <button type="button" aria-pressed="false" data-view="journey">The journey</button>
     </div>
   </div>
@@ -401,6 +416,25 @@
             <div class="pacts"><button class="btn fill" type="button" id="pCopy">Copy my code</button><button class="btn ghost" type="button" id="pWalk">Walk my journey</button></div>
           </div>
           <p class="pnote">Everything stays in this browser. Nothing is sent or saved. A mode is a choice, not a label or a test.</p>
+        </div>
+      </div>
+    </div>
+    <div class="idview" id="v-metric" hidden>
+      <div class="jmgrid">
+        <div class="jmbox">
+          <p class="fq">Count your life in letters and days.</p>
+          <p class="fhint">Letters count the years you've been alive, A to Z, then AA, AB and on. The number counts the days since your last birthday.</p>
+          <label class="jmlab" for="jmBday">Your birthday<input id="jmBday" type="date"></label>
+          <div class="jmout" aria-live="polite" aria-atomic="true">
+            <p class="jmcode" id="jmCode">AL45</p>
+            <p class="jmsay" id="jmSay">Example: "Hi, I'm Jason AL45." Add your birthday to see yours.</p>
+            <ul class="jmfacts" id="jmFacts"></ul>
+          </div>
+        </div>
+        <div class="jmyears">
+          <p class="bk">Your years in letters</p>
+          <div class="ygrid" id="ygrid" aria-label="Year letters A to CZ"></div>
+          <p class="pnote">Worked out in this browser only. Nothing is sent or saved.</p>
         </div>
       </div>
     </div>
@@ -634,7 +668,7 @@
   });
   function view(v){
     document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false'); });
-    $('v-code').hidden=v!=='code'; $('v-journey').hidden=v!=='journey';
+    ['code','metric','journey'].forEach(function(k){ $('v-'+k).hidden=v!==k; });
   }
   document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click',function(){ view(b.dataset.view); }); });
   $('pWalk').addEventListener('click',function(){ cur=M[mode][2]; showPhase(); view('journey'); });
@@ -670,6 +704,40 @@
   $('jNext').addEventListener('click',function(){ cur=(cur+1)%8; showPhase(); });
   $('jPrev').addEventListener('click',function(){ cur=(cur+7)%8; showPhase(); });
   render(); showPhase(); seen={0:1}; showPhase();
+})();
+</script>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function yc(n){ if(n<=26) return String.fromCharCode(64+n); return String.fromCharCode(64+Math.floor((n-1)/26))+String.fromCharCode(65+((n-1)%26)); }
+  function ord(n){ var s=['th','st','nd','rd'], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+  var fmt=function(d){ try{ return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d.toDateString(); } };
+  var grid=$('ygrid');
+  for(var n=1;n<=104;n++){ var sp=document.createElement('span'); sp.textContent=yc(n); sp.title=ord(n)+' year'; grid.appendChild(sp); }
+  function render(){
+    var v=$('jmBday').value, cells=grid.children, life=0;
+    var b=v?new Date(v+'T00:00:00'):null, t=new Date(); t.setHours(0,0,0,0);
+    if(b && !isNaN(b) && b<=t){
+      var age=t.getFullYear()-b.getFullYear(), last=new Date(t.getFullYear(),b.getMonth(),b.getDate());
+      if(last>t){ age--; last=new Date(t.getFullYear()-1,b.getMonth(),b.getDate()); }
+      var next=new Date(last.getFullYear()+1,b.getMonth(),b.getDate());
+      var days=Math.round((t-last)/864e5), alive=Math.round((t-b)/864e5), left=Math.round((next-t)/864e5);
+      life=age+1; var code=yc(life)+days;
+      $('jmCode').textContent=code;
+      var nm=($('idName')&&$('idName').value.trim())||''; $('jmSay').textContent='Hi, I\'m '+(nm?nm+' ':'')+code+'.';
+      var f=$('jmFacts'); f.innerHTML='';
+      [['Letters',yc(life)+': you\'re in your '+ord(life)+' year'],['Number',days+': days since your last birthday'],['Alive',alive.toLocaleString('en-GB')+' days so far'],['Next letter',yc(life+1)+'0 on '+fmt(next)+', in '+left+' day'+(left===1?'':'s')]].forEach(function(r){ var li=document.createElement('li'); var bb=document.createElement('b'); bb.textContent=r[0]+' '; li.appendChild(bb); li.appendChild(document.createTextNode(r[1])); f.appendChild(li); });
+      if($('idBday') && $('idBday').value!==v){ $('idBday').value=v; $('idBday').dispatchEvent(new Event('input')); }
+    } else {
+      $('jmCode').textContent='AL45'; $('jmSay').textContent='Example: "Hi, I\'m Jason AL45." Add your birthday to see yours.'; $('jmFacts').innerHTML='';
+      life=38;
+    }
+    for(var k=0;k<cells.length;k++){ cells[k].className=(k+1<life?'past':'')+(k+1===life?' now':''); }
+  }
+  $('jmBday').addEventListener('input',render); $('jmBday').addEventListener('change',render);
+  var other=$('idBday'); if(other) other.addEventListener('change',function(){ if($('jmBday').value!==other.value){ $('jmBday').value=other.value; render(); } });
+  render();
 })();
 </script>
 </body>
