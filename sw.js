@@ -1,4 +1,4 @@
-const CACHE = 'cpo-v8';
+const CACHE = 'cpo-v9';
 const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-maskable.svg'];
 
 self.addEventListener('install', (e) => {
