@@ -57,9 +57,47 @@
   :focus-visible { outline:2px solid var(--amber-text); outline-offset:3px; border-radius:8px; }
   .label { font-size:15px; font-weight:600; color:var(--amber-text); font-variant:all-small-caps; letter-spacing:.06em; }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+  .intro { position:fixed; inset:0; z-index:100; background:#121110; display:grid; place-items:center; animation:introOut .6s ease 4.3s forwards; }
+  .intro svg { width:min(100vw,720px); height:auto; -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 72%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,#000 72%,transparent); mask-composite:intersect; }
+  .intro::before { content:""; position:absolute; left:50%; top:50%; width:70vmin; height:70vmin; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle,rgba(232,184,106,.22),transparent 65%); opacity:0; animation:iGlow 2.4s ease-in-out forwards; pointer-events:none; }
+  @keyframes iGlow { 0%{opacity:0} 55%{opacity:1} 100%{opacity:0} }
+  .intro .skip { position:absolute; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); background:none; border:1px solid rgba(243,237,228,.25); color:#f3ede4; font:500 14px Inter,system-ui,sans-serif; padding:10px 16px; border-radius:999px; cursor:pointer; }
+  @keyframes introOut { to { opacity:0; visibility:hidden; } }
+  .intro .sun { animation:iSun 1.6s cubic-bezier(.23,1,.32,1) .2s both; }
+  @keyframes iSun { from{transform:translateY(46px)} to{transform:none} }
+  .intro .dunes { animation:iFade .5s ease 1.7s forwards; }
+  @keyframes iFade { to{opacity:0} }
+  .intro .hz { animation:iHz .6s cubic-bezier(.23,1,.32,1) 1.8s forwards; }
+  @keyframes iHz { to{stroke-dasharray:64 400; stroke-dashoffset:-138; stroke-width:9; stroke:#f3ede4} }
+  .intro .park { opacity:0; animation:iIn .6s ease 2.6s forwards; }
+  @keyframes iIn { to{opacity:1} }
+  .intro .dip { animation:iDip .5s cubic-bezier(.23,1,.32,1) 2.9s forwards; }
+  @keyframes iDip { to{transform:translateY(6px)} }
+  .intro .tree { transform-origin:96px 150px; animation:iSway 3s ease-in-out 2.6s infinite alternate; }
+  @keyframes iSway { from{transform:rotate(-1.2deg)} to{transform:rotate(1.2deg)} }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" hidden>
+  <svg viewBox="0 0 340 190" aria-hidden="true">
+    <g class="dip"><g class="sun"><circle cx="170" cy="82" r="17" fill="#e8b86a"/></g></g>
+    <rect x="0" y="116" width="340" height="80" fill="#121110"/>
+    <g class="dunes">
+      <path d="M0 132 C60 118 110 120 170 130 C230 140 280 124 340 128 L340 190 L0 190Z" fill="#2a211b"/>
+      <path d="M0 156 C70 140 140 150 200 160 C260 170 300 150 340 154 L340 190 L0 190Z" fill="#3a2c22"/>
+      <path d="M0 176 C90 166 170 172 250 180 C290 184 320 178 340 178 L340 190 L0 190Z" fill="#4b3828"/>
+    </g>
+    <g class="park">
+      <path d="M0 150 C80 140 160 146 240 150 C290 152 320 148 340 148 L340 190 L0 190Z" fill="#1f2a1c"/>
+      <g class="tree"><path d="M96 150 L96 96" stroke="#3a2c22" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="78" r="34" fill="#2f4a2a"/><circle cx="74" cy="92" r="20" fill="#36552f"/><circle cx="120" cy="90" r="22" fill="#2a4226"/></g>
+      <line x1="146" y1="118" x2="146" y2="138" stroke="#8a7f70" stroke-width="3"/><line x1="194" y1="118" x2="194" y2="138" stroke="#8a7f70" stroke-width="3"/>
+    </g>
+    <line class="hz" x1="0" y1="116" x2="340" y2="116" stroke="#c9a46a" stroke-width="2" stroke-linecap="round" stroke-dasharray="340 400" stroke-dashoffset="0"/>
+  </svg>
+  <button class="skip" type="button" id="skip">Skip</button>
+</div>
+
 
 <style>
   header { flex:0 0 auto; width:100%; max-width:1180px; margin:0 auto; padding:14px 20px 0; }
@@ -301,6 +339,21 @@
 
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+</script>
+
+<script>
+(function(){
+  var el=document.getElementById('intro'); if(!el) return;
+  var seen=false; try{ seen=localStorage.getItem('cpo-intro-seen')==='1'; }catch(e){}
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||still) return;
+  el.hidden=false; try{ localStorage.setItem('cpo-intro-seen','1'); }catch(e){}
+  function done(){ el.remove(); }
+  el.addEventListener('animationend',function(e){ if(e.animationName==='introOut') done(); });
+  el.addEventListener('click',done);
+  document.addEventListener('keydown',function k(){ done(); document.removeEventListener('keydown',k); });
+  document.getElementById('skip').focus({preventScroll:true});
+})();
 </script>
 </body>
 </html>
