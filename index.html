@@ -100,20 +100,28 @@
 
 
 <style>
-  header { flex:0 0 auto; width:100%; max-width:1180px; margin:0 auto; padding:14px 20px 0; }
+  header { flex:0 0 auto; width:100%; max-width:1320px; margin:0 auto; padding:12px 24px 0; border-bottom:1px solid var(--line); }
+  .bn { font-weight:600; font-size:15px; letter-spacing:.01em; white-space:nowrap; }
+  .bt { color:var(--dim); font-size:14px; white-space:nowrap; }
+  .hmeta { display:flex; align-items:center; gap:12px; }
+  .where { display:inline-flex; align-items:center; gap:8px; color:var(--dim); font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .where i { width:8px; height:8px; border-radius:50%; background:var(--amber); }
+  .claimbtn { display:inline-flex; align-items:center; height:38px; padding:0 16px; border-radius:999px; border:1px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:600; font-size:14px; white-space:nowrap; }
   .hrow { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:500; font-size:15px; }
   .brand .dash { stroke:var(--ink); }
   .toggle { display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:500 14px Inter,system-ui,sans-serif; cursor:pointer; }
   .toggle i { width:10px; height:10px; border-radius:50%; background:var(--amber); }
-  .tabs { margin-top:12px; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--line); }
+  .tabs { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+  .hrow { min-height:58px; }
+  @media (max-width:1100px) { .hrow { flex-wrap:wrap; row-gap:0; } .tabs { order:3; flex:1 1 100%; } .where, .claimbtn, .bt { display:none; } }
   .tabs::-webkit-scrollbar { display:none; }
   .tabs button { flex:0 0 auto; position:relative; height:46px; padding:0 14px; border:0; background:none; color:var(--dim); font:500 15px Inter,system-ui,sans-serif; cursor:pointer; }
   .tabs button[aria-selected="true"] { color:var(--ink); font-weight:600; }
   .tabs button::after { content:""; position:absolute; left:14px; right:14px; bottom:-1px; height:3px; border-radius:2px; background:transparent; transition:background .2s ease; }
   .tabs button[aria-selected="true"]::after { background:var(--amber); }
   .tabs button[aria-selected="true"]::before { content:""; position:absolute; left:50%; top:6px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--amber); }
-  .stage { flex:1 1 auto; position:relative; width:100%; max-width:1180px; margin:0 auto; }
+  .stage { flex:1 1 auto; position:relative; width:100%; max-width:1320px; margin:0 auto; }
   .panel { position:absolute; inset:0; padding:28px 20px 24px; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; justify-content:center; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .35s ease, transform .45s cubic-bezier(.23,1,.32,1), visibility 0s linear .35s; }
   .panel.on { opacity:1; visibility:visible; transform:none; transition:opacity .35s ease, transform .45s cubic-bezier(.23,1,.32,1); }
   .ptitle { margin-top:6px; font-weight:600; font-size:clamp(30px,4.6vw,52px); line-height:1.04; letter-spacing:-.02em; }
@@ -127,60 +135,137 @@
 
 <header>
   <div class="hrow">
-    <a class="brand" href="#presence" data-tab="presence" aria-label="Chief Presence Officer, home">
-      <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="14" fill="#e8b86a"/><line class="dash" x1="28" y1="70" x2="72" y2="70" stroke-width="7" stroke-linecap="round"/></svg>
+    <a class="brand" href="#presence" data-tab="presence" aria-label="Norman F. Daskan, home">
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="14" fill="#e8b86a"/><line class="dash" x1="28" y1="70" x2="72" y2="70" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="bn">Norman F. Daskan</span><span class="bt">Chief Presence Officer</span>
     </a>
-    <button class="toggle" id="themeBtn" type="button" aria-label="Switch to daylight"><i aria-hidden="true"></i><span id="themeLabel">Daylight</span></button>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="t-presence" aria-controls="presence" aria-selected="true">Home</button>
+      <button role="tab" id="t-focus" aria-controls="focus" aria-selected="false" tabindex="-1">Towardy</button>
+      <button role="tab" id="t-words" aria-controls="words" aria-selected="false" tabindex="-1">Words</button>
+      <button role="tab" id="t-record" aria-controls="record" aria-selected="false" tabindex="-1">Record</button>
+      <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
+    </nav>
+    <div class="hmeta">
+      <span class="where"><i aria-hidden="true"></i>Dubai · <time id="dxbTime">--:--</time></span>
+      <a class="claimbtn" href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">Claim the title</a>
+      <button class="toggle" id="themeBtn" type="button" aria-label="Switch to daylight"><i aria-hidden="true"></i><span id="themeLabel">Daylight</span></button>
+    </div>
   </div>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" id="t-presence" aria-controls="presence" aria-selected="true">Home</button>
-    <button role="tab" id="t-focus" aria-controls="focus" aria-selected="false" tabindex="-1">Towardy</button>
-    <button role="tab" id="t-words" aria-controls="words" aria-selected="false" tabindex="-1">Words</button>
-    <button role="tab" id="t-record" aria-controls="record" aria-selected="false" tabindex="-1">Record</button>
-    <button role="tab" id="t-contact" aria-controls="contact" aria-selected="false" tabindex="-1">Contact</button>
-  </nav>
 </header>
 
 <main class="stage">
 
 <style>
-  .home { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:center; }
-  .who { color:var(--dim); font-size:15px; letter-spacing:.01em; }
-  .home h1 { margin-top:12px; font-weight:600; font-size:clamp(48px,7.6vw,100px); line-height:.96; letter-spacing:-.03em; }
-  .home .tag { margin-top:16px; font-family:Fraunces,Georgia,serif; font-weight:600; font-size:clamp(22px,2.6vw,30px); color:var(--amber-text); }
-  .mark .dot { animation:land .6s cubic-bezier(.23,1,.32,1) both .3s; }
-  @keyframes land { from { transform:translateY(-18px); opacity:0; } to { transform:none; opacity:1; } }
-  .statement { background:var(--amber); color:var(--on-amber); border-radius:28px; padding:34px; box-shadow:0 30px 70px -34px rgba(0,0,0,.5); }
-  .statement .k { display:flex; align-items:center; gap:8px; font-size:17px; font-weight:600; }
-  .statement h2 { margin-top:18px; font-weight:600; font-size:clamp(32px,3.6vw,48px); line-height:1.03; letter-spacing:-.02em; }
-  .sub { margin-top:14px; font-size:17px; line-height:1.4; }
-  .live { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
-  .live span { font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; background:rgba(26,23,20,.1); }
-  .live span:first-child { background:#1a1714; color:#e8b86a; }
-  .acts { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:26px; }
-  .btn.dark { background:#1a1714; color:#f3ede4; }
-  .quiet { background:none; border:0; font:600 15px Inter,system-ui,sans-serif; color:var(--on-amber); text-decoration:underline; text-underline-offset:4px; cursor:pointer; height:44px; }
-  @media (max-width:860px) {
-    .home { grid-template-columns:minmax(0,1fr); gap:26px; }
-    .statement { padding:24px; border-radius:24px; }
-    .acts { margin-top:20px; }
+  #presence { justify-content:flex-start; padding-top:22px; }
+  .hgrid { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr); gap:24px; }
+  .gallery { display:grid; gap:14px; align-content:start; }
+  .panel:focus { outline:none; }
+  .trip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr); gap:14px; align-items:end; }
+  .ph { position:relative; margin:0; border-radius:18px; overflow:hidden; background:var(--card-2); aspect-ratio:16/10; }
+  .trip .ph { aspect-ratio:16/10; }
+  .duo .ph { aspect-ratio:16/9; }
+  .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ph figcaption { position:absolute; left:10px; bottom:10px; padding:5px 10px; border-radius:999px; background:rgba(18,17,16,.62); color:#f3ede4; font-size:12.5px; font-weight:500; }
+  .ph.mk svg { position:absolute; left:50%; top:46%; width:34%; transform:translate(-50%,-50%); }
+  .note { font-size:clamp(20px,1.9vw,26px); line-height:1.15; font-weight:600; color:var(--ink); padding-bottom:6px; }
+  .tw { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; display:flex; flex-direction:column; gap:14px; align-self:start; }
+  .twk { font-weight:600; font-size:14px; letter-spacing:.02em; color:var(--amber-text); }
+  .tw h2 { font-size:clamp(24px,2.2vw,30px); line-height:1.08; font-weight:600; margin-top:-8px; }
+  .stepper { list-style:none; display:grid; gap:8px; margin:0; padding:0; }
+  .stepper li { display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px; padding:11px 14px; border-radius:14px; border:1px solid var(--line); cursor:pointer; transition:border-color .3s, background .3s; }
+  .stepper li span { font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums; padding-top:2px; }
+  .stepper li b { display:block; font-size:15px; }
+  .stepper li small { display:block; color:var(--dim); font-size:13.5px; margin-top:2px; }
+  .stepper li.on { border-color:var(--amber); background:var(--card-2); box-shadow:0 0 0 3px rgba(232,184,106,.18); }
+  .tw .btn { align-self:flex-start; margin-top:auto; }
+  .btn.dark { background:var(--ink); color:var(--bg); }
+  .band { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr) minmax(0,.95fr); gap:28px; }
+  .who { color:var(--dim); font-size:13.5px; }
+  .idn h1 { margin-top:8px; font-size:clamp(21px,1.9vw,28px); line-height:1.12; font-weight:600; letter-spacing:-.01em; }
+  .lede { margin-top:10px; color:var(--soft); font-size:15.5px; }
+  .bk { font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--dim); margin-bottom:8px; }
+  .mid { border-left:1px solid var(--line); padding-left:28px; }
+  .wchips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .wchips button { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 12px; font:500 13px Inter,system-ui,sans-serif; cursor:pointer; transition:border-color .3s, box-shadow .3s; }
+  .wchips button.on { border-color:var(--amber); box-shadow:0 0 0 3px rgba(232,184,106,.18); }
+  .tl { list-style:none; margin:0; padding:0 0 0 14px; border-left:2px solid var(--line); display:grid; gap:7px; }
+  .tl li { position:relative; font-size:14px; }
+  .tl li::before { content:""; position:absolute; left:-20px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--ink); }
+  .tl li.now::before { background:var(--amber); }
+  .tl b { font-weight:600; margin-right:6px; }
+  .links { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:14px; }
+  .links a { color:var(--ink); font-weight:500; font-size:15px; text-underline-offset:4px; }
+  .claimcard { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:12px; }
+  .claimcard p { font-size:14px; color:var(--soft); }
+  .claimcard b { color:var(--ink); }
+  .claimcard .btn { height:42px; justify-self:start; }
+  @media (max-width:1100px) {
+    .hgrid { grid-template-columns:minmax(0,1fr); }
+    .band { grid-template-columns:minmax(0,1fr); }
+    .mid { border-left:0; padding-left:0; }
+    .band .mid, .band .cbox { display:none; }
+    .band { order:-1; margin:0 0 16px; padding:0; border:0; }
+    #presence { display:flex; flex-direction:column; }
+  }
+  @media (max-width:640px) {
+    .trip { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 -20px; padding:0 20px; }
+    .trip .ph { flex:0 0 72%; scroll-snap-align:start; aspect-ratio:16/10; }
+    .stepper li small { display:none; }
+    .stepper li { padding:10px 12px; }
+    .who { display:none; }
+    .duo { display:none; }
+    .idn h1 { font-size:24px; }
+    .tw { padding:20px; }
   }
 </style>
 <section class="panel on" id="presence" role="tabpanel" aria-labelledby="t-presence">
-  <div class="home">
-    <div>
-      <p class="who">Chief Presence Officer, Dubai</p>
-      <h1 class="serif">Norman F. Daskan.</h1>
-      <p class="tag">Founder, Towardy.</p>
-    </div>
-    <div class="statement">
-      <p class="k">Towardy</p>
-      <h2 class="serif">Every step to get you there.</h2>
-      <p class="sub">The home for the steps your AI hands back.</p>
-      <div class="acts">
-        <a class="btn dark" href="https://towardy.com" target="_blank" rel="noopener">Try Towardy</a>
-        <button class="quiet" type="button" data-tab="focus">How it works</button>
+  <div class="hgrid">
+    <div class="gallery">
+      <div class="trip" aria-label="First light, the mark, nearby">
+        <figure class="ph"><img src="https://images.unsplash.com/photo-1553796661-17b7fa359f49?w=700&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1553796661-17b7fa359f49?w=700&q=70&auto=format&fit=crop 1x, https://images.unsplash.com/photo-1553796661-17b7fa359f49?w=1400&q=60&auto=format&fit=crop 2x" alt="Sun low over the sand dunes of the Arabian Desert near Dubai" fetchpriority="high" decoding="async" onerror="this.remove()"><figcaption>First light</figcaption></figure>
+        <figure class="ph mk"><img src="https://images.unsplash.com/photo-1512409152587-e4a3fea94727?w=700&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1512409152587-e4a3fea94727?w=700&q=70&auto=format&fit=crop 1x, https://images.unsplash.com/photo-1512409152587-e4a3fea94727?w=1400&q=60&auto=format&fit=crop 2x" alt="Dunes of the Dubai desert at sunset" loading="lazy" decoding="async" onerror="this.remove()"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="13" fill="#e8b86a"/><line x1="29" y1="68" x2="71" y2="68" stroke="#f3ede4" stroke-width="7" stroke-linecap="round"/></svg><figcaption>The mark</figcaption></figure>
+        <figure class="ph"><img src="https://images.unsplash.com/photo-1781357933321-f95e06cfc3a8?w=700&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1781357933321-f95e06cfc3a8?w=700&q=70&auto=format&fit=crop 1x, https://images.unsplash.com/photo-1781357933321-f95e06cfc3a8?w=1400&q=60&auto=format&fit=crop 2x" alt="A person sitting on a bench in a sunny park" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Nearby</figcaption></figure>
       </div>
+      <div class="duo">
+        <figure class="ph"><img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=700&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=700&q=70&auto=format&fit=crop 1x, https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=1400&q=60&auto=format&fit=crop 2x" alt="Laptop on a café table beside a plant" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Where the work happens</figcaption></figure>
+        <figure class="ph"><img src="https://images.unsplash.com/photo-1635176194202-b043fdfc26b2?w=700&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1635176194202-b043fdfc26b2?w=700&q=70&auto=format&fit=crop 1x, https://images.unsplash.com/photo-1635176194202-b043fdfc26b2?w=1400&q=60&auto=format&fit=crop 2x" alt="Friends sitting together on a park bench" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Real-world gathering</figcaption></figure>
+        <p class="note serif">Real world, real place, someone present.</p>
+      </div>
+    </div>
+    <aside class="tw">
+      <p class="twk">Towardy</p>
+      <h2 class="serif">The home for the steps your AI hands back.</h2>
+      <ol class="stepper" id="stepper">
+        <li class="on"><span>01</span><div><b>Your AI writes the plan</b><small>Then stops at what it can't click.</small></div></li>
+        <li><span>02</span><div><b>Towardy gets them done</b><small>Accounts, keys, DNS, forms.</small></div></li>
+        <li><span>03</span><div><b>You do only what's yours</b><small>Pay, sign in, approve.</small></div></li>
+      </ol>
+      <a class="btn dark" href="https://towardy.com" target="_blank" rel="noopener">Try Towardy</a>
+    </aside>
+  </div>
+  <div class="band">
+    <div class="idn">
+      <p class="who">Founder, Towardy · Dubai</p>
+      <h1 class="serif">A founder in Dubai building for real-world connection. We use AI to reclaim our physical lives.</h1>
+      <p class="lede">Towardy handles the steps your AI hands back, so you stay present.</p>
+    </div>
+    <div class="mid">
+      <p class="bk">Words</p>
+      <div class="wchips" id="wchips"><button type="button" data-tab="words" class="on">"Presence is permission."</button><button type="button" data-tab="words">"Stillness in motion."</button><button type="button" data-tab="words">"Important things don't look important anymore."</button><button type="button" data-tab="words">All five</button></div>
+      <p class="bk">The record · since 2017 · by direction</p>
+      <ul class="tl">
+        <li><b>2017 to 2020</b> Local commerce</li>
+        <li><b>2023</b> Purposeful introductions</li>
+        <li><b>Since 2024</b> Social presence in everyday places</li>
+        <li class="now"><b>Now</b> Towardy, founder</li>
+      </ul>
+    </div>
+    <div class="cbox">
+      <p class="bk">Contact and claim the title</p>
+      <div class="links"><a href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/chiefpresenceofficer/" target="_blank" rel="noopener">Instagram</a><a href="https://towardy.com" target="_blank" rel="noopener">Towardy</a></div>
+      <div class="claimcard"><p><b>Claim the title.</b> Leading through presence? Ask to join.</p><a class="btn dark" href="https://www.linkedin.com/in/chiefpresenceofficer" target="_blank" rel="noopener">Ask on LinkedIn</a></div>
     </div>
   </div>
 </section>
@@ -353,6 +438,20 @@
   el.addEventListener('click',done);
   document.addEventListener('keydown',function k(){ done(); document.removeEventListener('keydown',k); });
   document.getElementById('skip').focus({preventScroll:true});
+})();
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById('dxbTime');
+  function tick(){ try{ t.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'}).format(new Date()); }catch(e){} }
+  tick(); setInterval(tick,30000);
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cycle(id,ms){ var box=document.getElementById(id); if(!box) return; var items=box.children, i=0, timer;
+    function show(n){ for(var k=0;k<items.length;k++) items[k].classList.toggle('on',k===n); i=n; }
+    if(id==='stepper') for(var k=0;k<items.length;k++) (function(n){ items[n].addEventListener('click',function(){ show(n); clearInterval(timer); }); })(k);
+    if(!still) timer=setInterval(function(){ show((i+1)%(id==='wchips'?items.length-1:items.length)); },ms); }
+  cycle('stepper',2600); cycle('wchips',3200);
 })();
 </script>
 </body>
