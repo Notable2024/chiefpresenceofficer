@@ -322,6 +322,7 @@
   .pcard .pk { display:flex; align-items:center; gap:10px; font-size:13px; color:#b9b0a3; font-weight:500; }
   .pcard .hi { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:clamp(26px,2.6vw,34px); line-height:1.08; }
   .pcard .code { display:inline-flex; align-self:start; justify-self:start; padding:6px 12px; border-radius:999px; background:#e8b86a; color:#1a1714; font-weight:700; font-size:15px; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+  .pcard .code[hidden] { display:none; }
   .pcard .md { font-size:16px; }
   .pcard .md b { color:#e8b86a; }
   .pcard .ph2 { color:#b9b0a3; font-size:14px; }
@@ -401,7 +402,7 @@
             <button type="button" data-mode="6" aria-pressed="false"><b>Connecting</b><small>Bringing people together.</small></button>
           </div>
           <div class="frow">
-            <label for="idName">Your first name<input id="idName" type="text" autocomplete="given-name" maxlength="24" placeholder="Optional"></label>
+            <label for="idName">Your first name<input id="idName" type="text" autocomplete="given-name" maxlength="24" placeholder="First name"></label>
             <label for="idBday">Your birthday<input id="idBday" type="date"></label>
           </div>
           <label class="chk" for="idHide"><input id="idHide" type="checkbox"> Hide my journey code</label>
@@ -733,12 +734,104 @@
       $('jmCode').textContent='AL45'; $('jmSay').textContent='Example: "Hi, I\'m Jason AL45." Add your birthday to see yours.'; $('jmFacts').innerHTML='';
       life=38;
     }
-    for(var k=0;k<cells.length;k++){ cells[k].className=(k+1<life?'past':'')+(k+1===life?' now':''); }
+    var blk=Math.floor((life-1)/26);
+    for(var k=0;k<cells.length;k++){ cells[k].className=(k+1<life?'past':'')+(k+1===life?' now':'')+(Math.floor(k/26)!==blk?' far':''); }
   }
   $('jmBday').addEventListener('input',render); $('jmBday').addEventListener('change',render);
   var other=$('idBday'); if(other) other.addEventListener('change',function(){ if($('jmBday').value!==other.value){ $('jmBday').value=other.value; render(); } });
   render();
 })();
 </script>
+
+<style>
+  /* fit every tab on one screen */
+  @media (min-width:1101px) {
+    .trip .ph { aspect-ratio:auto; height:clamp(110px,22vh,210px); }
+    .duo .ph { aspect-ratio:auto; height:clamp(90px,17vh,170px); }
+  }
+  @media (min-width:1101px) and (max-height:820px) {
+    #presence { padding-top:12px; }
+    .trip .ph { height:19vh; }
+    .duo .ph { height:14vh; }
+    .gallery, .trip, .duo { gap:10px; }
+    .band { margin-top:10px; padding-top:10px; }
+    .note { font-size:19px; }
+    .wchips { margin-bottom:10px; }
+    .stepper li small { display:none; }
+    .idn .who { display:none; }
+    .wchips button:nth-child(3), .wchips button:nth-child(4) { display:none; }
+    .tl { gap:4px; }
+    .idn h1 { font-size:22px; }
+    .lede { font-size:14.5px; margin-top:6px; }
+    .tw { padding:18px; gap:10px; }
+    .stepper li { padding:8px 12px; }
+    .idhead p { display:none; }
+    .modes button { padding:7px 12px; }
+    .fbox { gap:12px; padding:18px; }
+  }
+  @media (max-width:860px) {
+    .idhead h2 { font-size:23px; }
+    .seg button { height:34px; padding:0 12px; font-size:13px; }
+    .idbody { margin-top:12px; }
+    .modes { display:flex; flex-wrap:wrap; gap:6px; }
+    .modes button { padding:7px 11px; border-radius:999px; }
+    .modes button b { font-size:13.5px; }
+    .fbox { gap:12px; }
+    .fq { font-size:17px; }
+    .fhint { font-size:12.5px; }
+    .pcard { padding:16px; }
+    .pcard .hi { font-size:21px; }
+    .pcard .md { font-size:14.5px; }
+    .pcard .ph2 { font-size:13px; }
+    .pacts .btn { height:40px; font-size:14px; padding:0 14px; }
+    .pnote { display:none; }
+    .frow input, .jmlab input { height:42px; }
+    .jmbox { gap:10px; }
+    .jmout { padding:16px; gap:6px; }
+    .jmcode { font-size:44px; }
+    .jmfacts { font-size:13px; }
+    .ygrid span.far { display:none; }
+    .jmyears { margin-top:-6px; }
+    .trip .ph { aspect-ratio:auto; height:clamp(110px,19svh,170px); }
+    .tw h2 { font-size:22px; }
+    .tw { gap:10px; }
+    #presence, #identity { padding-bottom:2px; }
+  }
+  @media (max-width:860px) and (max-height:720px) {
+    .idn h1 { font-size:20px; }
+    .lede, .trylink { display:none; }
+    .trip .ph { height:120px; }
+    .tw { padding:14px; }
+    .stepper li { padding:7px 10px; }
+    .fhint, .jmbox .fhint { display:none; }
+    .ring { max-width:230px; }
+    .jcard { padding:14px; gap:8px; }
+    .jcard h3 { font-size:24px; }
+    .rows > div { padding:7px 0; }
+    .rec .chips, .rec .label { display:none; }
+    .chk { font-size:13px; }
+    .pcard { gap:6px; padding:14px; }
+    .pcard .pk { display:none; }
+    .pcard .hi { font-size:19px; }
+    .idhead h2 { font-size:20px; }
+    .fq { font-size:16px; }
+    .modes button { padding:5px 9px; }
+    .modes { gap:4px; }
+    .fbox { gap:8px; padding:14px; }
+    .idbody { margin-top:8px; }
+    .ring { max-width:190px; }
+    .jcard .jp { font-size:14.5px; }
+    .jtry { padding:10px 12px; }
+    .jtry p { font-size:14.5px; }
+    .jmout { padding:12px; }
+    .jmcode { font-size:36px; }
+    .frow label[for="idName"] { font-size:0; gap:0; }
+    .frow label[for="idBday"] { font-size:12px; gap:2px; }
+    .modes button b { font-size:13px; }
+    .frow input::placeholder { color:var(--dim); }
+    .pcard .ph2, .jstep, .jmsay { display:none; }
+    .jnav .jdone { display:none; }
+  }
+</style>
 </body>
 </html>
